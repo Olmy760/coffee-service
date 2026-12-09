@@ -1,10 +1,8 @@
 from fastapi import APIRouter, HTTPException
 from app.database import get_connection
-from app.routers import orders, menu, analytics, clients
 
 router = APIRouter()
 
-app.include_router(clients.router, prefix="/api/clients", tags=["clients"])
 
 
 @router.get("/{shop_id}")
