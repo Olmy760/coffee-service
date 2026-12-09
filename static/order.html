@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформить заказ — CoffeeChain</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    header {
+      background: #2d3748;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 24px; }
+    header nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+    header nav a:hover { text-decoration: underline; }
+    
+    .content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0;
+      min-height: 600px;
+    }
+    
+    .menu-section {
+      padding: 30px;
+      border-right: 1px solid #e2e8f0;
+    }
+    
+    .shop-selector {
+      margin-bottom: 30px;
+    }
+    .shop-selector label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #2d3748;
+    }
+    .shop-selector select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 16px;
+      background: white;
+    }
+    
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .product-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102,126,234,0.2);
+    }
+    .product-card .category {
+      font-size: 12px;
+      color: #718096;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .product-card .name {
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 8px;
+    }
+    .product-card .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #667eea;
+    }
+    .product-card .calories {
+      font-size: 12px;
+      color: #a0aec0;
+      margin-top: 5px;
+    }
+    
+    .cart-section {
+      padding: 30px;
+      background: #f7fafc;
+    }
+    .cart-section h2 {
+      margin-bottom: 20px;
+      color: #2d3748;
+    }
+    
+    .cart-items {
+      margin-bottom: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .cart-item .info { flex: 1; }
+    .cart-item .name { font-weight: 600; color: #2d3748; }
+    .cart-item .price { font-size: 14px; color: #718096; }
+    .cart-item .quantity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cart-item button {
+      background: #e53e3e;
+      color: white;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    
+    .cart-total {
+      border-top: 2px solid #e2e8f0;
+      padding-top: 20px;
+      margin-bottom: 20px;
+    }
+    .cart-total .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2d3748;
+    }
+    
+    .payment-method {
+      margin-bottom: 20px;
+    }
+    .payment-method label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #2d3748;
+    }
+    .payment-method select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    
+    .checkout-btn {
+      width: 100%;
+      padding: 16px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .checkout-btn:hover { background: #5568d3; }
+    .checkout-btn:disabled {
+      background: #a0aec0;
+      cursor: not-allowed;
+    }
+    
+    .message {
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: none;
+    }
+    .message.success {
+      background: #c6f6d5;
+      color: #22543d;
+      border: 1px solid #9ae6b4;
+    }
+    .message.error {
+      background: #fed7d7;
+      color: #742a2a;
+      border: 1px solid #feb2b2;
+    }
+    
+    .empty-cart {
+      text-align: center;
+      color: #a0aec0;
+      padding: 40px 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>☕ CoffeeChain</h1>
+      <nav>
+        <a href="/">Главная</a>
+        <a href="/static/order.html">Заказ</a>
+        <a href="/static/analytics.html">Аналитика</a>
+      </nav>
+    </header>
+    
+    <div class="content">
+      <div class="menu-section">
+        <div class="shop-selector">
+          <label for="shop-select">Выберите кофейню:</label>
+          <select id="shop-select">
+            <option value="">— Выберите кофейню —</option>
+          </select>
+        </div>
+        
+        <h2>Меню</h2>
+        <div id="menu-grid" class="menu-grid">
+          <p style="color: #a0aec0; text-align: center; grid-column: 1/-1;">
+            Выберите кофейню для просмотра меню
+          </p>
+        </div>
+      </div>
+      
+      <div class="cart-section">
+        <h2>🛒 Корзина</h2>
+        <div id="cart-items" class="cart-items">
+          <div class="empty-cart">Корзина пуста</div>
+        </div>
+        
+        <div class="cart-total">
+          <div class="row">
+            <span>Итого:</span>
+            <span id="total-price">0 ₽</span>
+          </div>
+        </div>
+        
+        <div class="payment-method">
+          <label for="payment-method">Способ оплаты:</label>
+          <select id="payment-method">
+            <option value="наличные">Наличные</option>
+            <option value="карта">Карта</option>
+            <option value="бонусы">Бонусы</option>
+            <option value="смешанный">Смешанный</option>
+          </select>
+        </div>
+        
+        <button id="checkout-btn" class="checkout-btn" disabled>
+          Оформить заказ
+        </button>
+        
+        <div id="message" class="message"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = '/api';
+    let cart = [];
+    let currentShopId = null;
+    let menuItems = [];
+
+    // Загрузка списка кофеен
+    async function loadShops() {
+      try {
+        const response = await fetch(`${API_BASE}/shops`);
+        const shops = await response.json();
+        const select = document.getElementById('shop-select');
+        shops.forEach(shop => {
+          const option = document.createElement('option');
+          option.value = shop.id;
+          option.textContent = `${shop.name} (${shop.city})`;
+          select.appendChild(option);
+        });
+      } catch (error) {
+        console.error('Ошибка загрузки кофеен:', error);
+      }
+    }
+
+    // Загрузка меню кофейни
+    async function loadMenu(shopId) {
+      currentShopId = shopId;
+      const menuGrid = document.getElementById('menu-grid');
+      
+      if (!shopId) {
+        menuGrid.innerHTML = '<p style="color: #a0aec0; text-align: center; grid-column: 1/-1;">Выберите кофейню для просмотра меню</p>';
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/menu/${shopId}`);
+        menuItems = await response.json();
+        
+        if (menuItems.items.length === 0) {
+          menuGrid.innerHTML = '<p style="color: #a0aec0; text-align: center; grid-column: 1/-1;">Меню пусто</p>';
+          return;
+        }
+
+        menuGrid.innerHTML = menuItems.items.map(item => `
+          <div class="product-card" onclick="addToCart(${item.id})">
+            <div class="category">${item.category}</div>
+            <div class="name">${item.name}</div>
+            <div class="price">${item.price} ₽</div>
+            <div class="calories">${item.calories} ккал</div>
+          </div>
+        `).join('');
+      } catch (error) {
+        console.error('Ошибка загрузки меню:', error);
+        menuGrid.innerHTML = '<p style="color: #e53e3e; text-align: center; grid-column: 1/-1;">Ошибка загрузки меню</p>';
+      }
+    }
+
+    // Добавление в корзину
+    function addToCart(productId) {
+      const item = menuItems.items.find(i => i.id === productId);
+      if (!item) return;
+
+      const existingItem = cart.find(i => i.product_id === productId);
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({ product_id: productId, quantity: 1, name: item.name, price: item.price });
+      }
+      
+      renderCart();
+    }
+
+    // Удаление из корзины
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.product_id !== productId);
+      renderCart();
+    }
+
+    // Изменение количества
+    function changeQuantity(productId, delta) {
+      const item = cart.find(i => i.product_id === productId);
+      if (!item) return;
+      
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        removeFromCart(productId);
+      } else {
+        renderCart();
+      }
+    }
+
+    // Отрисовка корзины
+    function renderCart() {
+      const cartItems = document.getElementById('cart-items');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="empty-cart">Корзина пуста</div>';
+        checkoutBtn.disabled = true;
+        document.getElementById('total-price').textContent = '0 ₽';
+        return;
+      }
+
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="info">
+            <div class="name">${item.name}</div>
+            <div class="price">${item.price} ₽ × ${item.quantity} = ${item.price * item.quantity} ₽</div>
+          </div>
+          <div class="quantity">
+            <button onclick="changeQuantity(${item.product_id}, -1)">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQuantity(${item.product_id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      document.getElementById('total-price').textContent = `${total.toFixed(2)} ₽`;
+      checkoutBtn.disabled = false;
+    }
+
+    // Оформление заказа
+    async function checkout() {
+      if (!currentShopId || cart.length === 0) return;
+
+      const paymentMethod = document.getElementById('payment-method').value;
+      const messageDiv = document.getElementById('message');
+      
+      try {
+        const response = await fetch(`${API_BASE}/orders/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            shop_id: parseInt(currentShopId),
+            payment_method: paymentMethod,
+            items: cart.map(item => ({ product_id: item.product_id, quantity: item.quantity }))
+          })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          messageDiv.className = 'message success';
+          messageDiv.textContent = `✅ Заказ #${result.order_id} оформлен! Сумма: ${result.total} ₽`;
+          messageDiv.style.display = 'block';
+          
+          cart = [];
+          renderCart();
+          
+          setTimeout(() => {
+            messageDiv.style.display = 'none';
+          }, 5000);
+        } else {
+          messageDiv.className = 'message error';
+          messageDiv.textContent = `❌ Ошибка: ${result.detail}`;
+          messageDiv.style.display = 'block';
+        }
+      } catch (error) {
+        messageDiv.className = 'message error';
+        messageDiv.textContent = '❌ Ошибка соединения с сервером';
+        messageDiv.style.display = 'block';
+      }
+    }
+
+    // Обработчики событий
+    document.getElementById('shop-select').addEventListener('change', (e) => {
+      loadMenu(e.target.value);
+    });
+
+    document.getElementById('checkout-btn').addEventListener('click', checkout);
+
+    // Инициализация
+    loadShops();
+  </script>
+</body>
+</html>

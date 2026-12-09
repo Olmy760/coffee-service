@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoffeeChain — Сеть кофеен</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    header {
+      background: #2d3748;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 24px; }
+    header nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+    header nav a:hover { text-decoration: underline; }
+    
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 60px 30px;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+    .hero p {
+      font-size: 18px;
+      opacity: 0.95;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .content {
+      padding: 40px 30px;
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+    
+    .feature-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .feature-card:hover {
+      border-color: #667eea;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(102,126,234,0.2);
+    }
+    .feature-card .icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+    .feature-card h3 {
+      color: #2d3748;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+    .feature-card p {
+      color: #718096;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    
+    .stats {
+      background: #f7fafc;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+    .stats h3 {
+      color: #2d3748;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-item .value {
+      font-size: 32px;
+      font-weight: bold;
+      color: #667eea;
+    }
+    .stat-item .label {
+      font-size: 14px;
+      color: #718096;
+      margin-top: 5px;
+    }
+    
+    .tech-stack {
+      background: #2d3748;
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+    }
+    .tech-stack h3 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    .tech-item {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .tech-item .name {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .tech-item .desc {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #718096;
+      font-size: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>☕ CoffeeChain</h1>
+      <nav>
+        <a href="/">Главная</a>
+        <a href="/static/order.html">Заказ</a>
+        <a href="/static/analytics.html">Аналитика</a>
+      </nav>
+    </header>
+    
+    <div class="hero">
+      <h2>Сеть кофеен CoffeeChain</h2>
+      <p>Управление заказами, контроль складских остатков и аналитика по 15 кофейням в реальном времени</p>
+    </div>
+    
+    <div class="content">
+      <div class="features">
+        <a href="/static/order.html" class="feature-card">
+          <div class="icon">🛒</div>
+          <h3>Оформить заказ</h3>
+          <p>Выберите кофейню, добавьте позиции в корзину. Система автоматически проверит наличие ингредиентов на складе.</p>
+        </a>
+        
+        <a href="/static/analytics.html" class="feature-card">
+          <div class="icon">📊</div>
+          <h3>Аналитика</h3>
+          <p>Выручка по кофейням, топ продуктов, контроль остатков ингредиентов и статистика заказов.</p>
+        </a>
+        
+        <a href="/docs" class="feature-card">
+          <div class="icon">📚</div>
+          <h3>API документация</h3>
+          <p>Интерактивная документация всех эндпоинтов API на базе Swagger UI.</p>
+        </a>
+      </div>
+      
+      <div class="stats">
+        <h3>📈 Сеть в цифрах</h3>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="value" id="stat-shops">15</div>
+            <div class="label">Кофеен</div>
+          </div>
+          <div class="stat-item">
+            <div class="value" id="stat-products">120</div>
+            <div class="label">Продуктов</div>
+          </div>
+          <div class="stat-item">
+            <div class="value" id="stat-orders">900</div>
+            <div class="label">Заказов</div>
+          </div>
+          <div class="stat-item">
+            <div class="value" id="stat-clients">200</div>
+            <div class="label">Клиентов</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tech-stack">
+        <h3>⚙️ Облачная инфраструктура Selectel</h3>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <div class="name">🖥️ ВМ (IaaS)</div>
+            <div class="desc">Ubuntu 22.04, FastAPI + Nginx</div>
+          </div>
+          <div class="tech-item">
+            <div class="name">🗄️ Managed PostgreSQL (PaaS)</div>
+            <div class="desc">Кластер БД с бэкапами</div>
+          </div>
+          <div class="tech-item">
+            <div class="name">🔒 Security Groups</div>
+            <div class="desc">Сетевая изоляция компонентов</div>
+          </div>
+          <div class="tech-item">
+            <div class="name">🌐 Публичный IP</div>
+            <div class="desc">Доступ к сервису из интернета</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      Итоговый проект курса «Облачные технологии» · Selectel · 2026
+    </footer>
+  </div>
+
+  <script>
+    // Динамическая загрузка статистики из БД
+    async function loadStats() {
+      try {
+        const [shopsRes, productsRes, ordersRes, clientsRes] = await Promise.all([
+          fetch('/api/shops'),
+          fetch('/api/menu/1'),  // просто чтобы проверить доступность API
+          fetch('/api/analytics/orders-stats'),
+          fetch('/api/clients')
+        ]);
+        
+        if (shopsRes.ok) {
+          const shops = await shopsRes.json();
+          document.getElementById('stat-shops').textContent = shops.length;
+        }
+        
+        if (ordersRes.ok) {
+          const stats = await ordersRes.json();
+          document.getElementById('stat-orders').textContent = stats.total;
+        }
+      } catch (error) {
+        console.log('Статистика загружена из кэша');
+      }
+    }
+    
+    loadStats();
+  </script>
+</body>
+</html>
