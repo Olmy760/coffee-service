@@ -51,7 +51,7 @@
 
 Nginx работает как reverse proxy, принимает HTTP-запросы на публичный IP и передаёт их на локальный Uvicorn. FastAPI подключается к Managed PostgreSQL по внутреннему хосту через приватную сеть Selectel с обязательным TLS (sslmode=require). systemd-юнит coffee.service обеспечивает автозапуск и перезапуск приложения.
 
-Структура проекта на ВМ:
+<!-- Структура проекта на ВМ:
 /opt/coffee-service/
 ├── app/
 │   ├── main.py            — инициализация FastAPI, подключение роутеров
@@ -69,9 +69,9 @@ Nginx работает как reverse proxy, принимает HTTP-запро�
 │   └── analytics.html     — дашборд (4 вкладки)
 ├── .env                   — DATABASE_URL (не в git)
 ├── requirements.txt
-└── README.md              — этот файл
+└── README.md              — этот файл -->
 
-Структура БД (13 таблиц): coffee_shops, products, shop_menu, ingredients, shop_ingredients, recipes, employees, shifts, clients, loyalty_accounts, orders, order_items, supply_requests.
+Структура БД (13 таблиц): coffee_shops, products, shop_menu, ingredients, shop_ingredients, recipes, employees, shifts, clients, loyalty_accounts, orders, order_items, supply_requests. Ознакомится подробнее можно в директории sql.
 
 Объём данных: 15 кофеен, 120 продуктов, 60 ингредиентов, 200 клиентов, 900 заказов, ~2700 позиций заказов.
 
